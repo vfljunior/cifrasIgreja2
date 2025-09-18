@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favoritos</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Favoritos</h1>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="favorites.html">Favoritos</a></li>
+                <li><a href="most-accessed.html">Mais Acessadas</a></li>
+                <li><a href="add-music.html">Adicionar Música</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div id="favoritesList"></div>
+    </main>
+
+    <footer>
+        <p>Site de Cifras - Igreja © 2023</p>
+    </footer>
+
+    <script>
+        async function loadFavorites() {
+            try {
+                const response = await fetch('http://localhost:3000/api/favoritos');
+                const favorites = await response.json();
+                const favoritesList = document.getElementById('favoritesList');
+                favoritesList.innerHTML = '';
+                favorites.forEach(music => {
+                    const musicItem = document.createElement('div');
+                    musicItem.className = 'music-item';
+                    musicItem.innerHTML = `
+                        <h3>${music.titulo} - ${music.artista}</h3>
+                        <div class="controls">
+                            <button onclick="viewMusic(${music.id})">Ver Cifra</button>
+                            <button onclick="removeFromFavorites(${music.id})">Remover</button>
+                        </div>
+                    `;
+                    favoritesList.appendChild(musicItem);
+                });
+            } catch (error) {
+                console.error('Erro ao carregar favoritos:', error);
+            }
+        }
+
+        async function removeFromFavorites(musicId) {
+            // Note: Esta função remove por id da música, mas a rota de remover favorito espera o id do favorito.
+            // Precisaríamos ajustar a rota ou obter o id do favorito. Vamos supor que a rota remove por música_id e usuário.
+            // Como não temos autenticação, vamos deixar para uma implementação mais elaborada.
+            alert('Funcionalidade não implementada completamente.');
+        }
+
+        function viewMusic(id) {
+            window.location.href = `view-music.html?id=${id}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadFavorites);
+    </script>
+</body>
+</html>

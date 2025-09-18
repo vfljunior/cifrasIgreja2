@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ver Cifra</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Ver Cifra</h1>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="favorites.html">Favoritos</a></li>
+                <li><a href="most-accessed.html">Mais Acessadas</a></li>
+                <li><a href="add-music.html">Adicionar Música</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="controls">
+            <button onclick="increaseFont()">A+</button>
+            <button onclick="decreaseFont()">A-</button>
+            <button onclick="toggleFullScreen()">Tela Cheia</button>
+        </div>
+        <div id="musicDetail"></div>
+    </main>
+
+    <footer>
+        <p>Site de Cifras - Igreja © 2023</p>
+    </footer>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const musicId = urlParams.get('id');
+
+        async function loadMusicDetail() {
+            try {
+                const response = await fetch(`http://localhost:3000/api/musicas/${musicId}`);
+                const music = await response.json();
+                const musicDetail = document.getElementById('musicDetail');
+                musicDetail.innerHTML = `
+                    <h2>${music.titulo} - ${music.artista}</h2>
+                    <p>Tom: ${music.tom} | Capo: ${music.capo}</p>
+                    <div class="cifra-content" id="cifraText">${music.letra_cifra}</div>
+                `;
+                // Incrementar visualização
+                await fetch(`http://localhost:3000/api/musicas/${musicId}/increment-view`, { method: 'PATCH' });
+            } catch (error) {
+                console.error('Erro ao carregar detalhes da música:', error);
+            }
+        }
+
+        let fontSize = 16;
+        function increaseFont() {
+            fontSize += 2;
+            document.getElementById('cifraText').style.fontSize = `${fontSize}px`;
+        }
+
+        function decreaseFont() {
+            fontSize -= 2;
+            if (fontSize < 10) fontSize = 10;
+            document.getElementById('cifraText').style.fontSize = `${fontSize}px`;
+        }
+
+        function toggleFullScreen() {
+            const elem = document.documentElement;
+            if (!document.fullscreenElement) {
+                elem.requestFullscreen().catch(err => {
+                    alert(`Erro ao tentar entrar em tela cheia: ${err.message}`);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadMusicDetail);
+    </script>
+</body>
+</html>

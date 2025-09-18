@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mais Acessadas</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Mais Acessadas</h1>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="favorites.html">Favoritos</a></li>
+                <li><a href="most-accessed.html">Mais Acessadas</a></li>
+                <li><a href="add-music.html">Adicionar Música</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div id="mostAccessedList"></div>
+    </main>
+
+    <footer>
+        <p>Site de Cifras - Igreja © 2023</p>
+    </footer>
+
+    <script>
+        async function loadMostAccessed() {
+            try {
+                const response = await fetch('http://localhost:3000/api/musicas');
+                const musicas = await response.json();
+                // Ordenar por visualizações
+                musicas.sort((a, b) => b.visualizacoes - a.visualizacoes);
+                const mostAccessedList = document.getElementById('mostAccessedList');
+                mostAccessedList.innerHTML = '';
+                musicas.forEach(music => {
+                    const musicItem = document.createElement('div');
+                    musicItem.className = 'music-item';
+                    musicItem.innerHTML = `
+                        <h3>${music.titulo} - ${music.artista}</h3>
+                        <p>Visualizações: ${music.visualizacoes}</p>
+                        <div class="controls">
+                            <button onclick="viewMusic(${music.id})">Ver Cifra</button>
+                        </div>
+                    `;
+                    mostAccessedList.appendChild(musicItem);
+                });
+            } catch (error) {
+                console.error('Erro ao carregar músicas mais acessadas:', error);
+            }
+        }
+
+        function viewMusic(id) {
+            window.location.href = `view-music.html?id=${id}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadMostAccessed);
+    </script>
+</body>
+</html>

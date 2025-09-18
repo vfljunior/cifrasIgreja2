@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cifras - Igreja</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Cifras</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="pages/favorites.html">Favoritos</a></li>
+                <li><a href="pages/most-accessed.html">Mais Acessadas</a></li>
+                <li><a href="pages/add-music.html">Adicionar Música</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="search">
+            <input type="text" id="searchInput" placeholder="Buscar por título ou artista...">
+            <button onclick="searchMusic()">Buscar</button>
+        </section>
+
+        <section class="music-list">
+            <h2>Lista de Músicas</h2>
+            <div id="musicList"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Site de Cifras - Igreja © 2023</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

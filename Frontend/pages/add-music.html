@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar Música</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Adicionar Música</h1>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="favorites.html">Favoritos</a></li>
+                <li><a href="most-accessed.html">Mais Acessadas</a></li>
+                <li><a href="add-music.html">Adicionar Música</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <form id="addMusicForm">
+            <label for="titulo">Título:</label>
+            <input type="text" id="titulo" required>
+
+            <label for="artista">Artista:</label>
+            <input type="text" id="artista">
+
+            <label for="tom">Tom:</label>
+            <input type="text" id="tom">
+
+            <label for="capo">Capo:</label>
+            <input type="number" id="capo">
+
+            <label for="letra_cifra">Letra e Cifra:</label>
+            <textarea id="letra_cifra" rows="10" required></textarea>
+
+            <button type="submit">Adicionar</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>Site de Cifras - Igreja © 2023</p>
+    </footer>
+
+    <script>
+        document.getElementById('addMusicForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const music = {
+                titulo: document.getElementById('titulo').value,
+                artista: document.getElementById('artista').value,
+                tom: document.getElementById('tom').value,
+                capo: document.getElementById('capo').value,
+                letra_cifra: document.getElementById('letra_cifra').value
+            };
+
+            try {
+                const response = await fetch('http://localhost:3000/api/musicas', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(music)
+                });
+                if (response.ok) {
+                    alert('Música adicionada com sucesso!');
+                    document.getElementById('addMusicForm').reset();
+                } else {
+                    alert('Erro ao adicionar música.');
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+            }
+        });
+    </script>
+</body>
+</html>
